@@ -91,6 +91,11 @@ app.get("/", (req, res) => {
   res.send("API running...");
 });
 
+// Lightweight endpoint for uptime pingers (keeps Render free instance awake)
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok", uptime: process.uptime() });
+});
+
 app.use(
   "/uploads",
   express.static(path.join(process.cwd(), "uploads"), {
